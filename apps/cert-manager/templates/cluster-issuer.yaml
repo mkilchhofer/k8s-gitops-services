@@ -3,6 +3,8 @@ kind: ClusterIssuer
 metadata:
   name: letsencrypt-staging
   namespace: cert-manager
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
 spec:
   acme:
     server: https://acme-staging-v02.api.letsencrypt.org/directory

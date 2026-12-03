@@ -2,6 +2,8 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: cert-manager-egress
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
 spec:
   podSelector:
     matchLabels:
