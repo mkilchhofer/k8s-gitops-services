@@ -14,7 +14,7 @@ nebraska:
       nebraskaURL: https://flatcar.tools.kilchhofer.info
       persistence:
         enabled: true
-        storageClass: nfs-data
+        storageClass: nfs-csi
     auth:
       mode: oidc
       oidc:

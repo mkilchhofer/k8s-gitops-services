@@ -71,7 +71,7 @@ grafana:
   persistence:
     enabled: true
     type: statefulset
-    storageClassName: nfs-data
+    storageClassName: nfs-csi
     size: 5Gi
 
   grafana.ini:
