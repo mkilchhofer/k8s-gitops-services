@@ -33,7 +33,7 @@ spec:
         operator: "Exists"
       containers:
       - name: tfc-agent
-        image: hashicorp/tfc-agent:1.33.1
+        image: hashicorp/tfc-agent:1.34.0
         env:
         - name: TFC_AGENT_TOKEN
           valueFrom:
