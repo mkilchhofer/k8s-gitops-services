@@ -69,18 +69,4 @@ spec:
                   - ALL
                 +(seccompProfile):
                   type: RuntimeDefault
-      - list: "request.object.spec.initContainers[?(name!='istio-init')]"
-        patchStrategicMerge:
-          spec:
-            initContainers:
-            - (name): '{{element.name}}'
-              securityContext:
-                +(allowPrivilegeEscalation): false
-                +(readOnlyRootFilesystem): true
-                +(runAsNonRoot): true
-                capabilities:
-                  drop:
-                  - ALL
-                +(seccompProfile):
-                  type: RuntimeDefault
     skipBackgroundRequests: true
