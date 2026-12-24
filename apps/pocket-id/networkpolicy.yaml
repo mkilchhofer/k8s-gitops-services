@@ -21,6 +21,8 @@ spec:
           # MaxMind GeoIP Updates
         - matchName: download.maxmind.com
         - matchPattern: "*.*.r2.cloudflarestorage.com"
+          # Version check
+        - matchName: api.github.com
       toPorts:
         - ports:
             - port: "443"
