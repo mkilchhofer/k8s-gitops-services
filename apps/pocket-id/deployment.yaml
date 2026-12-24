@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: pocket-id
-        image: ghcr.io/pocket-id/pocket-id:v2.19.3
+        image: ghcr.io/pocket-id/pocket-id:v3.4.0
         env:
         - name: TZ
           value: Europe/Zurich
@@ -91,6 +91,10 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /app/data
+          subPath: data
+        - name: data
+          mountPath: /app/cache
+          subPath: cache
         resources:
           limits:
             cpu: 500m
@@ -99,9 +103,9 @@ spec:
             cpu: 5m
             memory: 16Mi
       securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
       volumes:
       - name: data
         persistentVolumeClaim:
